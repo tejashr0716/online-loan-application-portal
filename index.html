@@ -155,14 +155,14 @@
           <span class="pill-beige">✓ ZeTheta Promise</span>
         </div>
         <div class="form-group">
-          <label>Full Name (as per PAN Card)</label>
-          <input type="text" id="userName" placeholder="Enter your name" class="form-input" />
+          <label for="userName">Full Name</label>
+          <input type="text" id="userName" autocomplete="name" required oninput="this.setCustomValidity('')" placeholder="Enter your name" class="form-input" />
         </div>
         <div class="form-group">
-          <label>Mobile Number</label>
+          <label for="userPhone">Mobile Number</label>
           <div class="phone-input">
             <span class="phone-prefix">+91</span>
-            <input type="tel" id="userPhone" placeholder="Enter Mobile Number" class="form-input phone-field" maxlength="10" />
+            <input type="tel" id="userPhone" autocomplete="tel-national" inputmode="numeric" required oninput="this.setCustomValidity('')" placeholder="Enter Mobile Number" class="form-input phone-field" maxlength="10" />
           </div>
         </div>
         <div class="form-check">
@@ -348,7 +348,7 @@
     <div class="modal-card">
       <div class="modal-icon">✅</div>
       <h3 class="modal-title">Application Submitted!</h3>
-      <p class="modal-body">Your loan application with <strong id="appliedLender"></strong> has been submitted successfully. Our team will contact you within 24 hours.</p>
+      <p class="modal-body">You selected <strong id="appliedLender"></strong> in this demo. Your details stay in this browser session.</p>
       <div class="modal-ref">Reference ID: <strong id="refId"></strong></div>
       <button class="btn-proceed" onclick="closeModal()">Done</button>
     </div>

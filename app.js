@@ -67,8 +67,12 @@ function nextStep(current) {
   if (current === 1) {
     const nameInput = document.getElementById("userName");
     const phoneInput = document.getElementById("userPhone");
-    funnelState.name = (nameInput && nameInput.value.trim()) || "Applicant";
-    funnelState.phone = (phoneInput && phoneInput.value.trim()) || "9876543210";
+    nameInput.setCustomValidity(nameInput.value.trim() ? "" : "Enter your name.");
+    phoneInput.setCustomValidity(/^[6-9][0-9]{9}$/.test(phoneInput.value.trim())
+      ? "" : "Enter a valid 10-digit Indian mobile number.");
+    if (!nameInput.reportValidity() || !phoneInput.reportValidity()) return;
+    funnelState.name = nameInput.value.trim();
+    funnelState.phone = phoneInput.value.trim();
   }
   if (current === 5) {
     updateOffersTable();
@@ -121,8 +125,7 @@ function setLoanAmt(val) {
 function calcMonthlyEMI(P, annualRate, months) {
   const r = annualRate / 12 / 100;
   if (r === 0) return P / months;
-  const pow = Math.pow(1 + r, months);
-  return (P * r * pow) / (pow - 1);
+  return P * r / -Math.expm1(-months * Math.log1p(r));
 }
 
 function updateOffersTable() {
